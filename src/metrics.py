@@ -21,12 +21,15 @@ class RequestMetrics:
     metadata: dict[str, Any] = field(default_factory=dict)
 
     def add_timing(self, name: str, seconds: float) -> None:
+        """Добавляет длительность этапа к метрикам."""
         self.timings[name] = self.timings.get(name, 0.0) + max(0.0, seconds)
 
     def incr(self, name: str, value: int = 1) -> None:
+        """Увеличивает счётчик на заданное значение."""
         self.counters[name] = self.counters.get(name, 0) + value
 
     def merge(self, other: "RequestMetrics") -> "RequestMetrics":
+        """Объединяет метрики дочернего запроса с текущими."""
         for key, value in other.timings.items():
             self.add_timing(key, value)
         for key, value in other.counters.items():
@@ -38,6 +41,7 @@ class RequestMetrics:
         return self
 
     def to_dict(self) -> dict[str, Any]:
+        """Возвращает метрики в виде словаря для отчёта."""
         return {
             "timings": dict(self.timings),
             "counters": dict(self.counters),

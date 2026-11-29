@@ -34,6 +34,7 @@ def build_admin_graph(server):
     """Собирает граф rename/delete чатов и операций с профилем без LLM."""
 
     def run_action(state: AdminState) -> dict[str, Any]:
+        """Выполняет rename/delete чата или операцию с профилем без LLM."""
         action = str(state.get("action") or "").strip().lower()
         auditor_id = str(state.get("auditor_id") or "").strip()
 

@@ -457,6 +457,7 @@ def evaluate_gate(
         after: Any,
         threshold: str,
     ) -> None:
+        """Добавляет проверку regression-gate в список."""
         checks.append(
             {
                 "name": name,
