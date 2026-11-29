@@ -188,6 +188,8 @@ _TEXTS: dict[str, dict[str, str]] = {
     "trace_memory": {"ru": "Профиль аудитора", "en": "Auditor profile"},
     "trace_guard": {"ru": "Проверка запроса", "en": "Request check"},
     "trace_sql": {"ru": "SQL-запрос", "en": "SQL query"},
+    "trace_tools": {"ru": "Инструменты", "en": "Tools"},
+    "trace_tools_count": {"ru": "Инструментов", "en": "Tools"},
     "trace_result": {"ru": "Результат запроса", "en": "Query result"},
     "trace_retrieval": {"ru": "Поиск по базе знаний", "en": "Knowledge search"},
     "trace_citations": {"ru": "Источники", "en": "Sources"},

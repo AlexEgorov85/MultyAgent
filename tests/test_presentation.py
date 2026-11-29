@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from src.presentation import build_presentation, build_trace, present
+from src.schemas import ToolCall
 
 
 def _state(**overrides):
@@ -222,6 +223,31 @@ def test_trace_contains_route_sql_and_guard_steps():
     assert "sql_result" in steps
     assert "guard_request" in steps
     assert "guard_answer" in steps
+
+
+def test_trace_lists_tool_names_for_multi_tool():
+    state = _state(
+        analytics_mode="multi_tool",
+        acl_response={
+            "performative": "inform",
+            "sender": "analytics_agent",
+            "content": {
+                "strategy": "multi_tool",
+                "answer": "Найдено 9 пунктов.",
+                "rows": [],
+                "columns": [],
+                "tool_calls": [
+                    ToolCall(name="get_act_items"),
+                    {"name": "search_acts", "arguments": {}},
+                ],
+            },
+        },
+    )
+
+    steps = {step["step"]: step for step in present(state)["trace"]}
+
+    assert steps["tools"]["detail"] == "get_act_items + search_acts"
+    assert {"label": "Инструментов", "value": "2"} in steps["tools"]["chips"]
 
 
 def test_empty_result_is_explained():

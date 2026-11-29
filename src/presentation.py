@@ -133,6 +133,13 @@ def _truncate(text: str, limit: int = 1200) -> str:
     return clean if len(clean) <= limit else clean[: limit - 1].rstrip() + "…"
 
 
+def _tool_name(call: Any) -> str:
+    """Возвращает имя инструмента из dict или Pydantic-модели ToolCall."""
+    if isinstance(call, dict):
+        return str(call.get("name") or "").strip()
+    return str(getattr(call, "name", "") or "").strip()
+
+
 def _escape_md(value: str) -> str:
     """Экранирует значение для ячейки Markdown-таблицы."""
     return str(value).replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ")
@@ -487,6 +494,23 @@ def build_trace(state: dict[str, Any], presentation: dict[str, Any]) -> list[dic
                     "status": "ok",
                     "agent": t(lang, "agent_analytics"),
                     "kind": "database",
+                }
+            )
+        tool_calls = content.get("tool_calls") or []
+        tool_names = [_tool_name(call) for call in tool_calls]
+        tool_names = [name for name in tool_names if name]
+        if tool_names:
+            steps.append(
+                {
+                    "step": "tools",
+                    "title": t(lang, "trace_tools"),
+                    "detail": " + ".join(tool_names),
+                    "status": "ok",
+                    "agent": t(lang, "agent_analytics"),
+                    "kind": "search",
+                    "chips": _chips(
+                        (t(lang, "trace_tools_count"), len(tool_names))
+                    ),
                 }
             )
         rows = content.get("rows") or []
