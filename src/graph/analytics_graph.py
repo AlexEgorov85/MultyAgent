@@ -1234,6 +1234,8 @@ def build_analytics_graph(server, llm: LLMClient):
             content["tool_calls_requested"] = int(
                 metrics.get("tool_calls_requested", 0)
             )
+        if state.get("tool_calls"):
+            content["tool_calls"] = state["tool_calls"]
         if state.get("sql"):
             content["sql"] = state["sql"]
         if state.get("columns"):

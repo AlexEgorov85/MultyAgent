@@ -861,6 +861,12 @@ def test_multi_tool_in_one_llm_call(server, sample_graph_data):
 
     assert result["strategy"] == "multi_tool"
     assert len(result["tool_calls"]) == 2
+    content = result["acl_response"]["content"]
+    names = [
+        call["name"] if isinstance(call, dict) else call.name
+        for call in content["tool_calls"]
+    ]
+    assert names == ["get_act_items", "search_acts"]
     assert llm.calls == ["plan_tools"]
     types = {item["type"] for item in result["evidence"]}
     assert "item" in types
