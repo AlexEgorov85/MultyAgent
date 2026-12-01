@@ -107,7 +107,7 @@ def find_audio(audio_dir: Path, segment_id: str) -> Path | None:
     """Ищет озвучку сегмента с любым поддерживаемым расширением."""
     for suffix in AUDIO_SUFFIXES:
         path = audio_dir / f"{segment_id}{suffix}"
-        if path.exists():
+        if path.exists() and path.stat().st_size > 1000:
             return path
     return None
 
@@ -118,18 +118,27 @@ def build_segment(
     video: Path,
     audio: Path | None,
     out: Path,
+    max_speed: float = 2.2,
 ) -> float:
     """Нормализует один сегмент: 1440x900, 25 fps, H.264/AAC."""
     video_duration = media_duration(ffmpeg, video)
     audio_duration = media_duration(ffmpeg, audio) if audio else 0.0
-    target = max(video_duration, audio_duration)
-    video_pad = max(0.0, target - video_duration)
+    speed = 1.0
+    if audio and video_duration > audio_duration > 0:
+        # Поджимаем видео под речь, но не быстрее max_speed.
+        speed = min(video_duration / audio_duration, max_speed)
+        target = video_duration / speed
+    else:
+        target = max(video_duration, audio_duration)
+    target = max(target, audio_duration)
+    sped_video = video_duration / speed
+    video_pad = max(0.0, target - sped_video)
     audio_pad = max(0.0, target - audio_duration)
 
     video_filter = (
         f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,"
         f"pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2:color=#0d1020,"
-        f"fps={FPS},format=yuv420p"
+        f"setpts=PTS/{speed:.6f},fps={FPS},format=yuv420p"
     )
     if video_pad > 0.05:
         video_filter += f",tpad=stop_mode=clone:stop_duration={video_pad:.3f}"
@@ -197,6 +206,12 @@ def main() -> int:
     parser.add_argument("--audio-dir", default="", help="каталог с озвучкой")
     parser.add_argument("--ffmpeg", default="", help="путь к ffmpeg")
     parser.add_argument(
+        "--max-speed",
+        type=float,
+        default=2.2,
+        help="максимальное ускорение видео под речь (по умолчанию 2.2)",
+    )
+    parser.add_argument(
         "--allow-missing",
         action="store_true",
         help="пропускать отсутствующие видео (по умолчанию — ошибка)",
@@ -229,7 +244,9 @@ def main() -> int:
             raise SystemExit(message)
         audio = find_audio(audio_dir, segment_id)
         part = build_dir / f"{segment_id}.mp4"
-        duration = build_segment(ffmpeg, segment_id, video, audio, part)
+        duration = build_segment(
+            ffmpeg, segment_id, video, audio, part, args.max_speed
+        )
         parts.append(part)
         durations.append((segment_id, duration, audio is not None))
         print(f"[ok] {segment_id}: {duration:6.1f} c, "

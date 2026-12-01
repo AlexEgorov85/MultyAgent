@@ -484,19 +484,19 @@ Get-Content C:\Users\Алексей\AppData\Local\Temp\opencode\clone_check.log 
 Рабочие файлы лежат в `reports/screencast/` и не коммитятся:
 
 - `video/NN_*.webm` — отдельный клип на каждый сегмент;
-- `audio/NN_*.wav` — озвучка того же сегмента;
+- `audio/NN_*.mp3` — озвучка того же сегмента (freetts.ru, «Егор Тихонов»);
 - `final.mp4` — итоговый ролик.
 
 Текст озвучки — [screencast_narration.md](screencast_narration.md).
 Голос можно заменить по сегментам, не перезаписывая видео:
 
 ```powershell
-# сгенерировать черновую озвучку русским голосом Windows
-powershell -ExecutionPolicy Bypass -File scripts\generate_screencast_voice.ps1 -Rate 0
-
-# заменить любой reports\screencast\audio\NN_*.wav своей записью и собрать
+# заменить любой reports\screencast\audio\NN_*.mp3/wav своей записью и собрать
 .venv\Scripts\python.exe scripts\build_screencast.py
 ```
+
+Резервная генерация: `scripts\generate_screencast_voice_edge.py`
+(Edge TTS) или `scripts\generate_screencast_voice.ps1` (SAPI).
 
 Для сборки нужен полноценный ffmpeg (не урезанный из Playwright):
 `python -m pip install imageio-ffmpeg` или ffmpeg в PATH.
