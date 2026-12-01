@@ -21,6 +21,7 @@ def _reply(
     performative: Literal["inform", "refuse", "failure"],
     content: dict[str, Any],
 ) -> dict[str, Any]:
+    """Упаковывает ответ в ACL-сообщение."""
     request = state.get("request")
     if not request:
         return {

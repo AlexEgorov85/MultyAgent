@@ -151,6 +151,7 @@ def load_report(path: str | Path) -> dict[str, Any]:
 
 
 def _num(row: dict[str, Any], key: str, default: float = 0.0) -> float:
+    """Приводит значение к float."""
     value = row.get(key, default)
     if isinstance(value, bool):
         return float(value)
@@ -161,6 +162,7 @@ def _num(row: dict[str, Any], key: str, default: float = 0.0) -> float:
 
 
 def _int(row: dict[str, Any], key: str, default: int = 0) -> int:
+    """Приводит значение к int."""
     return int(_num(row, key, default))
 
 
@@ -231,6 +233,7 @@ def classify_turn(row: dict[str, Any]) -> list[str]:
 
 
 def _validation_command(cluster: dict[str, Any]) -> str:
+    """Возвращает команду проверки для кластера."""
     cases = cluster.get("cases", [])
     tier = cluster.get("tier", "")
     if len(cases) <= 3 and cases:
@@ -332,6 +335,7 @@ def build_backlog(
 
 
 def _turn_map(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Строит карту реплик по ID."""
     result: dict[str, dict[str, Any]] = {}
     for row in report.get("turns", []):
         key = f"{row.get('case_id')}.{row.get('step')}"
@@ -342,6 +346,7 @@ def _turn_map(report: dict[str, Any]) -> dict[str, dict[str, Any]]:
 def _summary_delta(
     baseline: dict[str, Any], candidate: dict[str, Any]
 ) -> dict[str, float]:
+    """Считает изменение сводной метрики."""
     base = baseline.get("summary") or {}
     cand = candidate.get("summary") or {}
     result: dict[str, float] = {}

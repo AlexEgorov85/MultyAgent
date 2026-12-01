@@ -57,6 +57,7 @@ QUERIES = [
 
 
 def _print_table(title: str, result: dict) -> None:
+    """Вспомогательная функция `_print_table`."""
     print(f"\n=== {title} ===")
     print(f"SQL: {result['sql']}")
     if not result["rows"]:
@@ -70,6 +71,7 @@ def _print_table(title: str, result: dict) -> None:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Демонстрационные запросы")
     parser.add_argument("--json", type=Path, help="сохранить результаты в JSON")
     args = parser.parse_args()

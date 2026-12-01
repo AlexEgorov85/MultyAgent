@@ -77,10 +77,12 @@ _VERDICT_KEYS = {
 
 
 def _lang(state: dict[str, Any]) -> str:
+    """Возвращает язык ответа."""
     return str(state.get("language") or "ru")
 
 
 def _route_label(lang: str, route: str) -> str:
+    """Возвращает подпись маршрута."""
     key = _ROUTE_KEYS.get(str(route or "").strip().lower())
     return t(lang, key) if key else (str(route or "").strip() or "—")
 
@@ -94,16 +96,19 @@ def _reason_label(lang: str, route: str, reason: str) -> str:
 
 
 def _agent_label(lang: str, value: str) -> str:
+    """Возвращает подпись агента."""
     key = _AGENT_KEYS.get(str(value or "").strip().lower())
     return t(lang, key) if key else str(value or "").strip()
 
 
 def _performative_label(lang: str, value: str) -> str:
+    """Возвращает подпись ACL-перформатива."""
     key = _PERFORMATIVE_KEYS.get(str(value or "").strip().lower())
     return t(lang, key) if key else str(value or "").strip()
 
 
 def _verdict_label(lang: str, value: str) -> str:
+    """Возвращает подпись вердикта Inspector."""
     key = _VERDICT_KEYS.get(str(value or "").strip().lower())
     return t(lang, key) if key else str(value or "").strip()
 
@@ -118,17 +123,20 @@ def _chips(*pairs: tuple[str, Any]) -> list[dict[str, str]]:
 
 
 def _content(state: dict[str, Any]) -> dict[str, Any]:
+    """Извлекает content из ACL-сообщения."""
     acl = state.get("acl_response") or {}
     content = acl.get("content")
     return content if isinstance(content, dict) else {}
 
 
 def _acl(state: dict[str, Any]) -> dict[str, Any]:
+    """Извлекает ACL-сообщение из состояния."""
     acl = state.get("acl_response")
     return acl if isinstance(acl, dict) else {}
 
 
 def _truncate(text: str, limit: int = 1200) -> str:
+    """Обрезает текст до лимита."""
     clean = " ".join(str(text).split())
     return clean if len(clean) <= limit else clean[: limit - 1].rstrip() + "…"
 
@@ -146,6 +154,7 @@ def _escape_md(value: str) -> str:
 
 
 def _present_analytics(state: dict[str, Any]) -> dict[str, Any]:
+    """Формирует представление Analytics."""
     content = _content(state)
     rows = content.get("rows") or []
     columns = content.get("columns") or []
@@ -246,6 +255,7 @@ def _present_analytics(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _present_retrieval(state: dict[str, Any]) -> dict[str, Any]:
+    """Формирует представление Retrieval."""
     content = _content(state)
     answer = str(content.get("answer") or "").strip()
     citations = [str(item) for item in content.get("citations") or []]
@@ -268,6 +278,7 @@ def _present_retrieval(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _present_report(state: dict[str, Any]) -> dict[str, Any]:
+    """Формирует представление Report."""
     content = _content(state)
     draft = str(content.get("draft") or "").strip()
     citations = [str(item) for item in content.get("citations") or []]
@@ -286,6 +297,7 @@ def _present_report(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _present_investigation(state: dict[str, Any]) -> dict[str, Any]:
+    """Формирует представление Investigation."""
     content = _content(state)
     answer = str(content.get("answer") or "").strip()
     missing = [str(item) for item in content.get("missing") or []]
@@ -377,6 +389,7 @@ def build_presentation(state: dict[str, Any]) -> dict[str, Any]:
 
 
 def _memory_facts(profile: dict[str, Any] | None) -> str:
+    """Формирует текст фактов памяти."""
     if not profile:
         return "0"
     return str(len(profile))

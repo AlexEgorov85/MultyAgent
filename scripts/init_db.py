@@ -21,6 +21,7 @@ from src import config, db_runtime  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Инициализация БД проекта")
     parser.add_argument("--seed", action="store_true", help="загрузить CSV из data/seed")
     parser.add_argument(

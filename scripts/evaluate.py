@@ -41,6 +41,7 @@ REPORTS_DIR = ROOT / "reports"
 
 
 def load_cases() -> list[dict[str, Any]]:
+    """Загружает кейсы из JSONL."""
     cases = []
     with CASES_PATH.open(encoding="utf-8") as fh:
         for line in fh:
@@ -51,6 +52,7 @@ def load_cases() -> list[dict[str, Any]]:
 
 
 def validate_cases(cases: list[dict[str, Any]]) -> list[str]:
+    """Проверяет структуру кейсов и возвращает ошибки."""
     errors = []
     seen = set()
     for case in cases:
@@ -64,6 +66,7 @@ def validate_cases(cases: list[dict[str, Any]]) -> list[str]:
 
 
 def _evidence(result: dict[str, Any]) -> list[dict[str, Any]]:
+    """Вспомогательная функция `_evidence`."""
     content = result.get("acl_response", {}).get("content", {})
     return content.get("evidence", []) or result.get("evidence", [])
 
@@ -303,6 +306,7 @@ def write_reports(rows: list[dict[str, Any]], summary: dict[str, float]) -> None
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Оценка ассистента")
     parser.add_argument("--dry-run", action="store_true", help="только проверить кейсы")
     parser.add_argument("--limit", type=int, default=0)

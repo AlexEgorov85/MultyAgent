@@ -24,6 +24,7 @@ from src.rag.ingest import build_index  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Построение RAG-индекса")
     parser.add_argument(
         "--hash",

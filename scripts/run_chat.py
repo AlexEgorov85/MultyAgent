@@ -16,6 +16,7 @@ from src.rag.embeddings import OpenAIEmbeddings  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Чат с ассистентом аудитора")
     parser.add_argument("--auditor-id", default="AUD-001")
     parser.add_argument("--thread-id", default="thread-cli-001")

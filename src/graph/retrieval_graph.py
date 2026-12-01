@@ -22,6 +22,7 @@ def _reply(
     performative: Literal["inform", "refuse", "failure"],
     content: dict[str, Any],
 ) -> dict[str, Any]:
+    """Упаковывает ответ в ACL-сообщение."""
     request = state.get("request")
     if not request:
         return {
@@ -100,6 +101,7 @@ def build_retrieval_graph(server, llm: LLMClient, embeddings=None, top_k: int = 
     def _fallback_answer(
         chunks: list[dict[str, Any]], language: str | None
     ) -> RetrievalAnswer:
+        """Формирует ответ по top-чанку при сбое LLM."""
         top = chunks[0]
         return RetrievalAnswer(
             text=t(

@@ -687,16 +687,19 @@ TEMPLATE_INDEX = {
 # --------------------------------------------------------------------------
 
 def weighted(rng: random.Random, values: list, weights: list):
+    """Выбирает значение по взвешенному распределению."""
     return rng.choices(values, weights=weights, k=1)[0]
 
 
 def workday_on_or_after(rng: random.Random, d: date) -> date:
+    """Возвращает ближайший рабочий день не раньше даты."""
     while d.weekday() >= 5:
         d += timedelta(days=1)
     return d
 
 
 def add_workdays(d: date, days: int) -> date:
+    """Прибавляет рабочие дни к дате."""
     current = d
     left = days
     while left > 0:
@@ -707,14 +710,17 @@ def add_workdays(d: date, days: int) -> date:
 
 
 def iso(d: date | None) -> str:
+    """Форматирует дату в ISO."""
     return d.isoformat() if d else ""
 
 
 def iso_ts(dt: datetime | None) -> str:
+    """Форматирует момент времени в ISO."""
     return dt.isoformat() if dt else ""
 
 
 def array_literal(values: list[str]) -> str:
+    """Форматирует массив для PostgreSQL."""
     if not values:
         return "{}"
     escaped = [v.replace("\\", "\\\\").replace('"', '\\"') for v in values]
@@ -722,6 +728,7 @@ def array_literal(values: list[str]) -> str:
 
 
 def write_csv(name: str, header: list[str], rows: list[dict]) -> None:
+    """Пишет строки в CSV-файл."""
     SEED_DIR.mkdir(parents=True, exist_ok=True)
     path = SEED_DIR / f"{name}.csv"
     with path.open("w", encoding="utf-8", newline="") as fh:
@@ -736,6 +743,7 @@ def write_csv(name: str, header: list[str], rows: list[dict]) -> None:
 # --------------------------------------------------------------------------
 
 def gen_auditors() -> list[dict]:
+    """Генерирует аудиторов."""
     return [
         {
             "auditor_id": aid,
@@ -752,6 +760,7 @@ def gen_auditors() -> list[dict]:
 
 
 def gen_pockets(rng: random.Random) -> list[dict]:
+    """Генерирует карманы проверок."""
     rows = []
     for year in YEARS:
         for theme_code, theme in THEMES.items():
@@ -777,6 +786,7 @@ def gen_pockets(rng: random.Random) -> list[dict]:
 
 
 def _has_overlap(ranges: list[tuple[date, date]], start: date, end: date) -> bool:
+    """Вспомогательная функция `_has_overlap`."""
     return any(not (end < s or start > e) for s, e in ranges)
 
 
@@ -815,6 +825,7 @@ def schedule_audit(
 
 
 def gen_audits(rng: random.Random, pockets: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Генерирует проверки."""
     audits: list[dict] = []
     acts: list[dict] = []
     used_ranges: dict[str, list[tuple[date, date]]] = {}
@@ -949,6 +960,7 @@ def make_item_numbers(rng: random.Random, total: int) -> list[str]:
 
 
 def gen_script_code(rng: random.Random, language: str, theme: dict, finding: dict, threshold: int) -> str:
+    """Генерирует SQL-код скрипта."""
     table = theme["tables"][0]
     field = finding["field"]
     title = finding["title"]
@@ -993,6 +1005,7 @@ def gen_items_and_scripts(
     acts: list[dict],
     with_deviations: bool,
 ) -> tuple[list[dict], list[dict], list[dict], list[dict], list[dict]]:
+    """Генерирует пункты актов и скрипты."""
     items: list[dict] = []
     scripts: list[dict] = []
     runs: list[dict] = []
@@ -1311,6 +1324,7 @@ def gen_items_and_scripts(
 
 
 def gen_script_templates() -> list[dict]:
+    """Генерирует готовые SQL-шаблоны."""
     templates = [
         (
             "TPL-001",
@@ -1385,6 +1399,7 @@ def gen_script_templates() -> list[dict]:
 
 
 def gen_memory() -> list[dict]:
+    """Генерирует профили аудиторов."""
     now = iso_ts(datetime(2026, 11, 21, 10, 0, tzinfo=timezone.utc))
     rows = [
         ("AUD-001", "default_format", "краткий"),
@@ -1502,12 +1517,14 @@ SQL-скрипт должен быть read-only: допускаются тол�
 
 
 def write_knowledge() -> None:
+    """Пишет методические документы для RAG."""
     KNOWLEDGE_DIR.mkdir(parents=True, exist_ok=True)
     for name, text in KNOWLEDGE_DOCS.items():
         (KNOWLEDGE_DIR / name).write_text(text, encoding="utf-8")
 
 
 def manifest(counts: dict[str, int]) -> None:
+    """Формирует manifest синтетического набора."""
     digest = hashlib.sha256()
     for path in sorted(SEED_DIR.glob("*.csv")):
         digest.update(path.name.encode("utf-8"))
@@ -1526,6 +1543,7 @@ def manifest(counts: dict[str, int]) -> None:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Генерация синтетических данных аудита")
     parser.add_argument(
         "--deviations",

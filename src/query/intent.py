@@ -16,6 +16,7 @@ _LATEST_YEAR_VALUES = frozenset(
 
 
 def _split_values(value: str) -> list[str]:
+    """Разбивает строку на альтернативные значения."""
     text = str(value or "").strip()
     if not text:
         return []
@@ -34,6 +35,7 @@ def _canonical_value(
     value: str,
     allowed: tuple[str, ...],
 ) -> str | None:
+    """Приводит значение к каноническому виду."""
     text = " ".join(str(value or "").split())
     if not text:
         return None

@@ -98,6 +98,7 @@ _SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
 
 
 class CheckError(RuntimeError):
+    """Ошибка проверки чистого клона."""
     pass
 
 
@@ -108,6 +109,7 @@ def run(
     timeout: int = 1800,
     env: dict[str, str] | None = None,
 ) -> None:
+    """Запускает команду и проверяет код возврата."""
     printable = " ".join(command)
     print(f"\n$ {printable}")
     result = subprocess.run(
@@ -121,6 +123,7 @@ def run(
 
 
 def capture(command: list[str], *, cwd: Path) -> str:
+    """Запускает команду и возвращает stdout."""
     result = subprocess.run(
         command,
         cwd=str(cwd),
@@ -134,10 +137,12 @@ def capture(command: list[str], *, cwd: Path) -> str:
 
 
 def venv_python(clone: Path) -> Path:
+    """Возвращает путь к Python внутри venv клона."""
     return clone / (".venv/Scripts/python.exe" if IS_WINDOWS else ".venv/bin/python")
 
 
 def venv_tool(clone: Path, name: str) -> Path:
+    """Возвращает путь к исполняемому файлу из venv клона."""
     folder = ".venv/Scripts" if IS_WINDOWS else ".venv/bin"
     suffix = ".exe" if IS_WINDOWS else ""
     return clone / folder / f"{name}{suffix}"
@@ -148,6 +153,7 @@ def remove_tree(path: Path) -> None:
     import stat
 
     def onexc(func, target, exc):
+        """Вспомогательная функция `onexc`."""
         try:
             os.chmod(target, stat.S_IWRITE)
             func(target)
@@ -158,6 +164,7 @@ def remove_tree(path: Path) -> None:
 
 
 def make_workdir(explicit: str | None) -> Path:
+    """Создаёт временный каталог для клона."""
     if explicit:
         path = Path(explicit).expanduser().resolve()
     else:
@@ -247,6 +254,7 @@ def verify_checkout(clone: Path, ref: str) -> str:
 
 
 def clone_repo(repo: str, workdir: Path, ref: str = DEFAULT_REF) -> Path:
+    """Клонирует репозиторий и проверяет ревизию."""
     print(f"\n=== 1. Клон {repo} ({ref}) -> {workdir} ===")
     if is_sha_like(ref):
         print("[git] ревизия похожа на SHA: клонирую и переключаюсь внутри клона")
@@ -262,6 +270,7 @@ def clone_repo(repo: str, workdir: Path, ref: str = DEFAULT_REF) -> Path:
 
 
 def find_uv() -> list[str]:
+    """Ищет исполняемый файл uv."""
     candidates: list[list[str]] = [[sys.executable, "-m", "uv"]]
     system_python = shutil.which("python")
     if system_python:
@@ -289,6 +298,7 @@ def find_uv() -> list[str]:
 
 
 def prepare_python(clone: Path) -> Path:
+    """Создаёт venv и ставит зависимости."""
     print("\n=== 2. Python 3.12, venv и зависимости ===")
     try:
         uv = find_uv()
@@ -333,6 +343,7 @@ def prepare_python(clone: Path) -> Path:
 
 
 def prepare_env(clone: Path, no_env: bool = False) -> None:
+    """Готовит .env в клоне или пропускает его."""
     target = clone / ".env"
     if no_env:
         target.unlink(missing_ok=True)
@@ -354,6 +365,7 @@ def prepare_env(clone: Path, no_env: bool = False) -> None:
 
 
 def prepare_data(python: Path, clone: Path, index_mode: str) -> None:
+    """Генерирует данные, поднимает БД и строит индекс."""
     print("\n=== 3. Данные и БД ===")
     run([str(python), "scripts/generate_data.py", "--deviations"], cwd=clone)
     run(
@@ -376,6 +388,7 @@ def prepare_data(python: Path, clone: Path, index_mode: str) -> None:
 
 
 def run_checks(python: Path, clone: Path) -> None:
+    """Запускает QA, тесты и демо-запросы."""
     print("\n=== 6. QA и тесты ===")
     run([str(python), "scripts/qa_checks.py"], cwd=clone)
     run([str(python), "-m", "pytest", "-q"], cwd=clone, timeout=1200)
@@ -385,6 +398,7 @@ def run_checks(python: Path, clone: Path) -> None:
 
 
 def wait_for_api(url: str, timeout: int = 240) -> None:
+    """Ждёт, пока LangGraph API ответит на /ok."""
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
@@ -397,6 +411,7 @@ def wait_for_api(url: str, timeout: int = 240) -> None:
 
 
 def stop_process(process: subprocess.Popen) -> None:
+    """Останавливает процесс вместе с дочерними."""
     if process.poll() is not None:
         return
     if IS_WINDOWS:
@@ -435,6 +450,7 @@ def assistant_graph_ids(body: object) -> set[str]:
 
 
 def check_api(clone: Path, api_port: int = DEFAULT_API_PORT) -> None:
+    """Проверяет API и список ассистентов."""
     print("\n=== 8. LangGraph API ===")
     url = f"http://127.0.0.1:{api_port}"
     executable = venv_tool(clone, "langgraph")
@@ -477,6 +493,7 @@ def check_api(clone: Path, api_port: int = DEFAULT_API_PORT) -> None:
 
 
 def check_ui(clone: Path) -> None:
+    """Ставит зависимости и собирает production UI."""
     print("\n=== 9. UI build ===")
     npm = shutil.which("npm")
     if not npm:
@@ -486,6 +503,7 @@ def check_ui(clone: Path) -> None:
 
 
 def check_live(python: Path, clone: Path) -> None:
+    """Выполняет живой Analytics-запрос."""
     print("\n=== 10. Живой Analytics-запрос ===")
     run(
         [
@@ -529,6 +547,7 @@ def is_forbidden_tracked_path(path: str) -> bool:
 
 
 def format_size(size: int) -> str:
+    """Форматирует размер в человекочитаемом виде."""
     if size >= 1024**3:
         return f"{size / 1024**3:.1f} ГБ"
     if size >= 1024**2:
@@ -561,6 +580,7 @@ def scan_large_files(
 
 
 def check_repo_clean(clone: Path) -> None:
+    """Проверяет отсутствие секретов и больших файлов."""
     print("\n=== 11. Чистота репозитория ===")
     status = capture(["git", "status", "--porcelain"], cwd=clone)
     if status:
@@ -605,6 +625,7 @@ def format_result(ok: bool, reason: str = "") -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Собирает парсер аргументов проверки клона."""
     parser = argparse.ArgumentParser(
         description="Проверка чистого клона",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -665,6 +686,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run_verification(args: argparse.Namespace) -> None:
+    """Выполняет полную проверку чистого клона."""
     repo = resolve_repo(args.repo)
     workdir = make_workdir(args.workdir)
     started = time.time()
@@ -706,6 +728,7 @@ def run_verification(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Запускает CLI-сценарий."""
     args = build_parser().parse_args(argv)
     try:
         run_verification(args)

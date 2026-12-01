@@ -66,6 +66,7 @@ def load_cases(path: str | Path) -> list[dict[str, Any]]:
 
 
 def _as_str_list(value: Any) -> list[str]:
+    """Приводит значение к списку строк."""
     return [str(item) for item in value] if isinstance(value, list) else []
 
 
@@ -209,6 +210,7 @@ def normalize_text(text: Any) -> str:
 
 
 def _contains(haystack: str, needle: str) -> bool:
+    """Проверяет вхождение подстроки без учёта регистра."""
     return normalize_text(needle) in normalize_text(haystack)
 
 
@@ -260,6 +262,7 @@ def extract_evidence(result: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _guard_summary(value: Any) -> dict[str, Any]:
+    """Сжимает результат guardrail для отчёта."""
     if not isinstance(value, dict):
         return {}
     return {
@@ -270,6 +273,7 @@ def _guard_summary(value: Any) -> dict[str, Any]:
 
 
 def _compact_evidence(evidence: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Оставляет краткие evidence для отчёта."""
     result: list[dict[str, Any]] = []
     for item in evidence:
         compact = {
@@ -410,6 +414,7 @@ def infer_tools(route: str, content: dict[str, Any]) -> list[str]:
 
 
 def _sql_is_valid(content: dict[str, Any]) -> bool:
+    """Проверяет, что SQL прошёл guard."""
     sql = content.get("sql")
     if not sql:
         return True
@@ -423,6 +428,7 @@ def _sql_is_valid(content: dict[str, Any]) -> bool:
 
 
 def _base_row(case: dict[str, Any], turn: dict[str, Any], step: int) -> dict[str, Any]:
+    """Формирует базовую строку отчёта по реплике."""
     expected_context = _as_str_list(turn.get("expected_context", []))
     expected_tools = _as_str_list(turn.get("expected_tools", []))
     expected_numbers = turn.get("expected_numbers", [])
@@ -785,6 +791,7 @@ def _rate(
     key: str,
     applicable_key: str | None = None,
 ) -> float:
+    """Считает долю успешных значений."""
     selected = [
         row for row in rows if applicable_key is None or row.get(applicable_key)
     ]
@@ -1076,6 +1083,7 @@ def summarize_prompts(rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def _format_metric(value: Any) -> str:
+    """Форматирует значение метрики для вывода."""
     if isinstance(value, float):
         return f"{value:.3f}"
     return str(value)

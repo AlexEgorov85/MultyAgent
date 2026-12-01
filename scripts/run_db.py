@@ -23,6 +23,7 @@ from src import config, db_runtime  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Живой PostgreSQL для разработки")
     parser.add_argument(
         "--seconds",

@@ -58,6 +58,7 @@ def _reply(
     performative: Literal["inform", "refuse", "failure"],
     content: dict[str, Any],
 ) -> dict[str, Any]:
+    """Упаковывает ответ в ACL-сообщение."""
     request = state.get("request")
     if not request:
         return {
@@ -75,6 +76,7 @@ def _reply(
 
 
 def _evidence_types(evidence: list[dict[str, Any]]) -> set[str]:
+    """Возвращает типы собранных evidence."""
     types: set[str] = set()
     for item in evidence:
         mapped = EVIDENCE_MAP.get(str(item.get("type", "")).lower())
@@ -117,6 +119,7 @@ def _filter_retrieval_by_scope(
         return retrieval
 
     def is_act(value: Any) -> bool:
+        """Проверяет, относится ли evidence к акту."""
         return str(value or "").strip().lower() in ("act", "акт")
 
     sources = list(retrieval.get("sources") or [])
@@ -135,6 +138,7 @@ def _filter_retrieval_by_scope(
         return retrieval
 
     def matches(code: str) -> bool:
+        """Проверяет совпадение кода с шаблоном."""
         data = act_scope.get(code)
         if not data:
             # Неизвестный акт не доказывает нерелевантность.
@@ -199,6 +203,7 @@ def build_investigation_graph(
         profile_text: str = "",
         focus: str = "",
     ):
+        """Вызывает подагент по ACL и журналирует обмен."""
         request = make_acl_message(
             performative="request",
             sender=sender,

@@ -12,7 +12,9 @@ from ..textscan import words
 class EmbeddingClient(Protocol):
     """Контракт клиента эмбеддингов: текст → векторы."""
 
-    def embed(self, texts: list[str]) -> list[list[float]]: ...
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        """Возвращает эмбеддинги для списка текстов."""
+        ...
 
 
 class OpenAIEmbeddings:
@@ -33,6 +35,7 @@ class OpenAIEmbeddings:
 
     @telemetry.timed_embedding("embed_query")
     def embed(self, texts: list[str]) -> list[list[float]]:
+        """Возвращает эмбеддинги для списка текстов."""
         if not texts:
             return []
         response = self.client.embeddings.create(model=self.model, input=texts)
@@ -47,6 +50,7 @@ class HashEmbeddings:
 
     @telemetry.timed_embedding("embed_hash")
     def embed(self, texts: list[str]) -> list[list[float]]:
+        """Возвращает эмбеддинги для списка текстов."""
         vectors: list[list[float]] = []
         for text in texts:
             vector = [0.0] * self.dim

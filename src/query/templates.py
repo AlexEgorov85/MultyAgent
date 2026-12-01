@@ -106,6 +106,7 @@ TEMPLATE_CONTRACTS_BY_KEY: dict[str, TemplateContract] = {
 
 
 def _plan_year(plan: QueryPlan, latest_year: int) -> int:
+    """Извлекает год из плана запроса."""
     for query_filter in plan.filters:
         if query_filter.field != "year":
             continue

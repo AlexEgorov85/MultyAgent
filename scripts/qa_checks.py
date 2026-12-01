@@ -208,10 +208,12 @@ CODE_RE = re.compile(
 
 
 def strip_codes(text: str) -> str:
+    """Удаляет технические коды из текста."""
     return CODE_RE.sub("", text or "")
 
 
 def parse_expectation(expr: str) -> tuple[str, int]:
+    """Разбирает ожидаемое значение проверки QA."""
     expr = expr.strip()
     if expr.startswith(">="):
         return ">=", int(expr[2:])
@@ -227,6 +229,7 @@ def parse_expectation(expr: str) -> tuple[str, int]:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     db_runtime.ensure_ascii_pg_install()
     server = db_runtime.start_server()
     failures = 0

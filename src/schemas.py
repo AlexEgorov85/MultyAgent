@@ -32,6 +32,7 @@ class RouteDecision(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "route",
@@ -84,6 +85,7 @@ class ChartSpec(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "type",
@@ -108,6 +110,7 @@ class ResolvedQuery(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = ["question", "is_followup", "is_meta", "reason"]
         return schema
@@ -132,6 +135,7 @@ class MemoryUpdate(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = ["facts", "forget", "reason"]
         return schema
@@ -148,6 +152,7 @@ class SQLPlan(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "strategy",
@@ -217,6 +222,7 @@ class Clarification(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "question",
@@ -241,6 +247,7 @@ class ClarificationResolution(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "resolved",
@@ -266,6 +273,7 @@ class ResultCheck(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "complete",
@@ -288,6 +296,7 @@ class ToolArgumentHints(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = ["audit_code", "item_type", "query"]
         return schema
@@ -302,6 +311,7 @@ class ToolCall(BaseModel):
     @field_validator("arguments", mode="before")
     @classmethod
     def _empty_arguments(cls, value: Any) -> Any:
+        """Заменяет пустые аргументы на пустой объект."""
         return {} if value is None else value
 
 
@@ -336,6 +346,7 @@ class AnswerDraft(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = ["text", "numbers_used"]
         return schema
@@ -389,6 +400,7 @@ class InvestigationPlan(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "analytics_focus",

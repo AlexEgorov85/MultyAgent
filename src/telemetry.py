@@ -53,6 +53,7 @@ def current() -> RequestMetrics | None:
 
 
 def _metadata_list(metrics: RequestMetrics, key: str) -> list[dict[str, Any]]:
+    """Возвращает список метаданных для отчёта."""
     value = metrics.metadata.setdefault(key, [])
     return value if isinstance(value, list) else []
 
@@ -224,8 +225,10 @@ def timed_tool(name: str) -> Callable:
     """Декоратор для инструментов: имя, статус и время вызова."""
 
     def decorator(func: Callable) -> Callable:
+        """Декоратор для замера времени инструмента."""
         @wraps(func)
         def wrapper(*args, **kwargs):
+            """Обёртка инструмента с телеметрией."""
             started = time.perf_counter()
             status = "ok"
             try:
@@ -245,8 +248,10 @@ def timed_embedding(name: str = "embed") -> Callable:
     """Декоратор для эмбеддингов; токены добавляются, если они доступны."""
 
     def decorator(func: Callable) -> Callable:
+        """Декоратор для замера времени инструмента."""
         @wraps(func)
         def wrapper(*args, **kwargs):
+            """Обёртка инструмента с телеметрией."""
             started = time.perf_counter()
             status = "ok"
             try:

@@ -115,11 +115,13 @@ def get_schema() -> str:
 
 
 def _rows(cursor) -> list[dict[str, Any]]:
+    """Преобразует строки результата в словари."""
     columns = [item.name for item in (cursor.description or [])]
     return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
 def _select(server, sql: str, params: Any = None) -> list[dict[str, Any]]:
+    """Выполняет read-only SELECT."""
     with db_runtime.connect(server, role=db_runtime.READ_ONLY_ROLE) as conn:
         if params is None:
             return _rows(conn.execute(sql))
@@ -279,6 +281,7 @@ def _execute(
     params: Mapping[str, Any] | None,
     max_rows: int,
 ) -> dict[str, Any]:
+    """Выполняет SQL-запрос."""
     safe_sql, limit_added = validate_readonly_sql_with_limit(sql, max_rows)
     timeout_ms = int(config.SQL_TIMEOUT_SEC * 1000)
     metrics = telemetry.current()

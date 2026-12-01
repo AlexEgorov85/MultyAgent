@@ -38,6 +38,7 @@ def content_text(content: Any) -> str:
 
 
 def _normalize(role: Any, content: Any) -> dict[str, str] | None:
+    """Приводит сообщение к единому виду."""
     value = str(role or "").strip().lower()
     if value in ("user", "human"):
         normalized = "user"
@@ -86,6 +87,7 @@ def normalize_client_history(history: Any) -> list[dict[str, str]]:
 
 
 def _trim(text: str, limit: int) -> str:
+    """Обрезает текст до лимита."""
     clean = " ".join(text.split())
     return clean if len(clean) <= limit else clean[: limit - 1].rstrip() + "…"
 

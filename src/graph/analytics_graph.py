@@ -121,6 +121,7 @@ def known_themes(server) -> list[str]:
 
 
 def _is_number(value: Any) -> bool:
+    """Проверяет, что значение является числом."""
     return isinstance(value, (int, float, Decimal)) and not isinstance(value, bool)
 
 
@@ -212,6 +213,7 @@ def _reply(
     performative: Literal["inform", "refuse", "failure"],
     content: dict[str, Any],
 ) -> dict[str, Any]:
+    """Упаковывает ответ в ACL-сообщение."""
     request = state.get("request")
     if not request:
         return {
@@ -229,10 +231,12 @@ def _reply(
 
 
 def _refuse(state: AnalyticsState, reason: str) -> dict[str, Any]:
+    """Формирует отказ Analytics."""
     return {"status": "refused", "error": reason}
 
 
 def _fail(state: AnalyticsState, reason: str) -> dict[str, Any]:
+    """Формирует ошибку Analytics."""
     return {"status": "failed", "error": reason}
 
 

@@ -13,10 +13,12 @@ MIN_VECTOR_SCORE = 0.2
 
 
 def _vector_literal(values: list[float]) -> str:
+    """Форматирует вектор для pgvector."""
     return "[" + ",".join(f"{value:.8f}" for value in values) + "]"
 
 
 def _fts(server, query: str, limit: int) -> list[dict[str, Any]]:
+    """Ищет чанки полнотекстовым поиском."""
     with db_runtime.connect(server, role=db_runtime.READ_ONLY_ROLE) as conn:
         rows = conn.execute(
             "SELECT chunk_id, source_type, source_id, title, content, "
@@ -67,6 +69,7 @@ def _fts(server, query: str, limit: int) -> list[dict[str, Any]]:
 
 
 def _vector(server, query: str, embeddings, limit: int) -> list[dict[str, Any]]:
+    """Ищет чанки по векторному сходству."""
     vector = _vector_literal(embeddings.embed([query])[0])
     with db_runtime.connect(server, role=db_runtime.READ_ONLY_ROLE) as conn:
         rows = conn.execute(

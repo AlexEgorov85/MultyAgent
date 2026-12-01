@@ -12,10 +12,12 @@ from typing import Any, Mapping, Sequence
 
 
 def _is_number(value: Any) -> bool:
+    """Проверяет, что значение является числом."""
     return isinstance(value, (int, float, Decimal)) and not isinstance(value, bool)
 
 
 def _is_year_field(field: str) -> bool:
+    """Проверяет, что поле является годом."""
     lower = str(field or "").lower()
     return any(
         hint in lower
@@ -24,6 +26,7 @@ def _is_year_field(field: str) -> bool:
 
 
 def _row_index(value: Any, rows: Sequence[Mapping[str, Any]]) -> int | None:
+    """Ищет индекс строки по значению."""
     if isinstance(value, bool) or not isinstance(value, int):
         return None
     if 0 <= value < len(rows):
@@ -35,6 +38,7 @@ def _numeric_columns(
     rows: Sequence[Mapping[str, Any]],
     columns: Sequence[str],
 ) -> list[str]:
+    """Возвращает числовые колонки таблицы."""
     result: list[str] = []
     for column in columns:
         values = [row.get(column) for row in rows if row.get(column) is not None]
@@ -44,6 +48,7 @@ def _numeric_columns(
 
 
 def _norm_label(value: Any) -> str:
+    """Нормализует подпись для сравнения."""
     return " ".join(str(value or "").lower().replace("ё", "е").split())
 
 

@@ -40,6 +40,7 @@ REPORTS_DIR = ROOT / "reports"
 
 
 def _print_row(row: dict[str, Any]) -> None:
+    """Вспомогательная функция `_print_row`."""
     status = "OK  " if row.get("success") else "FAIL"
     context = ""
     if row.get("context_applicable"):
@@ -165,6 +166,7 @@ def _server_alive(server) -> bool:
 
 
 def _dry_run(cases: list[dict[str, Any]]) -> None:
+    """Вспомогательная функция `_dry_run`."""
     turns = sum(len(case["turns"]) for case in cases)
     print(f"[ok] кейсов: {len(cases)}, реплик: {turns}")
     for tier in TIERS:
@@ -184,6 +186,7 @@ def _dry_run(cases: list[dict[str, Any]]) -> None:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Бенчмарк ассистента аудитора")
     parser.add_argument("--dry-run", action="store_true", help="только проверить набор")
     parser.add_argument("--tier", choices=TIERS, help="только один уровень")

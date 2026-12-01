@@ -76,6 +76,7 @@ class UnsafeSQLError(ValueError):
 
 
 def _limit_value(tree: exp.Select) -> int | None:
+    """Извлекает значение LIMIT."""
     limit = tree.args.get("limit")
     if limit is None:
         return None

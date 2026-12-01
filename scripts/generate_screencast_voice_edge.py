@@ -66,6 +66,7 @@ async def synthesize(text: str, voice: str, rate: str, path: Path) -> None:
 
 
 def main() -> int:
+    """Генерирует озвучку скринкаста через Edge TTS."""
     parser = argparse.ArgumentParser(description="Edge TTS для скринкаста")
     parser.add_argument("--text", default=str(DEFAULT_TEXT))
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT))

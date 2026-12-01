@@ -24,6 +24,7 @@ from src.improvement import (  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Diff двух прогонов бенчмарка")
     parser.add_argument("baseline", help="benchmark.json до изменений")
     parser.add_argument("candidate", help="benchmark.json после изменений")

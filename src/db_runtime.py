@@ -176,6 +176,7 @@ def connect(
         kwargs["cursor_factory"] = ClientCursor
 
     def _open():
+        """Открывает соединение с БД."""
         return psycopg.connect(data_uri(server, role, database), **kwargs)
 
     try:
@@ -201,6 +202,7 @@ def ensure_database(server) -> bool:
 
 
 def _registry_ddl() -> str:
+    """Возвращает DDL реестра миграций."""
     return """
         CREATE TABLE IF NOT EXISTS public.schema_migrations (
             filename   text PRIMARY KEY,
@@ -211,6 +213,7 @@ def _registry_ddl() -> str:
 
 
 def _checksum(path: Path) -> str:
+    """Считает checksum файла."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -228,6 +231,7 @@ def seed_checksum(seed_dir: Path | None = None) -> str:
 
 
 def _verify_seed_checksum(directory: Path, *, allow_mismatch: bool) -> None:
+    """Сверяет CSV с manifest по checksum."""
     manifest_path = directory / "manifest.json"
     if not manifest_path.exists():
         return
@@ -368,6 +372,7 @@ def ensure_roles(server) -> None:
 
 
 def _copy_csv(conn, table: str, csv_path: Path) -> None:
+    """Загружает CSV в таблицу."""
     with csv_path.open("r", encoding="utf-8", newline="") as fh:
         header = fh.readline().strip()
         fh.seek(0)

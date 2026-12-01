@@ -15,6 +15,7 @@ from . import db_runtime
 
 
 def _connect(server):
+    """Открывает соединение с БД."""
     return db_runtime.connect(server, role=db_runtime.APP_ROLE)
 
 
@@ -42,6 +43,7 @@ def _check_owner(owner: str, auditor_id: str) -> None:
 
 
 def _title(text: str) -> str:
+    """Строит короткий заголовок нити."""
     normalized = " ".join((text or "").split())
     return normalized[:120]
 
@@ -211,6 +213,7 @@ def load_history(
 
 
 def _trace_sql(trace: Any) -> str:
+    """Извлекает SQL из трейса."""
     steps = trace
     if isinstance(steps, str):
         try:

@@ -22,6 +22,7 @@ from src.improvement import build_backlog, load_report  # noqa: E402
 
 
 def _proposal(item: dict, report: dict) -> str:
+    """Вспомогательная функция `_proposal`."""
     environment = report.get("environment") or {}
     lines = [
         "# Предложение по доработке агента",
@@ -96,6 +97,7 @@ def _proposal(item: dict, report: dict) -> str:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Предложение по улучшению агента")
     parser.add_argument(
         "--report",

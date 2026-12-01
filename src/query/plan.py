@@ -40,6 +40,7 @@ class QueryPlan(BaseModel):
     @field_validator("template_key", "reason", mode="before")
     @classmethod
     def _missing_text(cls, value: Any) -> Any:
+        """Заменяет None пустой строкой."""
         return "" if value is None else value
 
     @field_validator("order_by", mode="before")
@@ -53,6 +54,7 @@ class QueryPlan(BaseModel):
     @field_validator("limit", mode="before")
     @classmethod
     def _invalid_limit(cls, value: Any) -> Any:
+        """Проверяет лимит строк."""
         try:
             number = int(value)
         except (TypeError, ValueError):
@@ -61,6 +63,7 @@ class QueryPlan(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "metric",
@@ -118,6 +121,7 @@ class PlanGaps(BaseModel):
 
     @classmethod
     def model_json_schema(cls, *args, **kwargs):
+        """Дополняет JSON-схему обязательными полями."""
         schema = super().model_json_schema(*args, **kwargs)
         schema["required"] = [
             "metric",

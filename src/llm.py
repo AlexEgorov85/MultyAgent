@@ -61,7 +61,9 @@ class LLMClient(Protocol):
         context: str,
         profile_text: str,
         language: str,
-    ) -> "ResolvedQuery": ...
+    ) -> "ResolvedQuery":
+        """Переформулирует уточнение в самостоятельный вопрос."""
+        ...
 
     def route(
         self,
@@ -71,7 +73,9 @@ class LLMClient(Protocol):
         context: str = "",
         previous_kind: str = "",
         original_question: str = "",
-    ) -> "RouteDecision": ...
+    ) -> "RouteDecision":
+        """Выбирает маршрут запроса и режим Analytics."""
+        ...
 
     def extract_memory(
         self,
@@ -81,7 +85,9 @@ class LLMClient(Protocol):
         themes: list[str],
         context: str = "",
         language: str = "ru",
-    ) -> "MemoryUpdate": ...
+    ) -> "MemoryUpdate":
+        """Извлекает предпочтения аудитора для долгой памяти."""
+        ...
 
     def plan_query(
         self,
@@ -92,7 +98,9 @@ class LLMClient(Protocol):
         profile_text: str = "",
         templates: list[dict[str, Any]] | None = None,
         focus: str = "",
-    ) -> QueryPlan: ...
+    ) -> QueryPlan:
+        """Строит типизированный план запроса по каталогу."""
+        ...
 
     def review_query_plan(
         self,
@@ -102,7 +110,9 @@ class LLMClient(Protocol):
         catalog_text: str,
         context: str = "",
         profile_text: str = "",
-    ) -> "PlanGaps": ...
+    ) -> "PlanGaps":
+        """Проверяет план запроса и возвращает замечания."""
+        ...
 
     def plan_chart(
         self,
@@ -114,7 +124,9 @@ class LLMClient(Protocol):
         language: str = "ru",
         context: str = "",
         profile_text: str = "",
-    ) -> "ChartSpec": ...
+    ) -> "ChartSpec":
+        """Выбирает тип диаграммы и подписи по готовым данным."""
+        ...
 
     def plan_sql(
         self,
@@ -124,7 +136,9 @@ class LLMClient(Protocol):
         context: str = "",
         profile_text: str = "",
         focus: str = "",
-    ) -> SQLPlan: ...
+    ) -> SQLPlan:
+        """Строит SQL-план по схеме и вопросу."""
+        ...
 
     def repair_sql(
         self,
@@ -135,7 +149,9 @@ class LLMClient(Protocol):
         schema_text: str,
         context: str = "",
         profile_text: str = "",
-    ) -> SQLPlan: ...
+    ) -> SQLPlan:
+        """Исправляет SQL по тексту ошибки."""
+        ...
 
     def plan_tools(
         self,
@@ -144,9 +160,13 @@ class LLMClient(Protocol):
         tools_text: str,
         context: str = "",
         profile_text: str = "",
-    ) -> ToolPlan: ...
+    ) -> ToolPlan:
+        """Выбирает один или несколько инструментов за один ответ."""
+        ...
 
-    def review_tool_arguments(self, *, question: str) -> "ToolArgumentHints": ...
+    def review_tool_arguments(self, *, question: str) -> "ToolArgumentHints":
+        """Извлекает аргументы инструментов отдельным вызовом."""
+        ...
 
     def verify_result(
         self,
@@ -157,7 +177,9 @@ class LLMClient(Protocol):
         rows: list[dict[str, Any]],
         language: str = "ru",
         asked_clarifications: list[str] | None = None,
-    ) -> "ResultCheck": ...
+    ) -> "ResultCheck":
+        """Проверяет, что SQL и результат отвечают на вопрос."""
+        ...
 
     def resolve_clarification(
         self,
@@ -168,7 +190,9 @@ class LLMClient(Protocol):
         context: str = "",
         profile_text: str = "",
         language: str = "ru",
-    ) -> "ClarificationResolution": ...
+    ) -> "ClarificationResolution":
+        """Собирает вопрос из ответа на уточнение."""
+        ...
 
     def explain_previous(
         self,
@@ -179,7 +203,9 @@ class LLMClient(Protocol):
         language: str = "ru",
         columns: list[str] | None = None,
         rows: list[dict[str, Any]] | None = None,
-    ) -> str: ...
+    ) -> str:
+        """Объясняет предыдущий ответ ассистента."""
+        ...
 
     def summarize(
         self,
@@ -188,7 +214,9 @@ class LLMClient(Protocol):
         columns: list[str],
         rows: list[dict[str, Any]],
         profile_text: str = "",
-    ) -> "AnswerDraft": ...
+    ) -> "AnswerDraft":
+        """Формулирует итоговый ответ по данным."""
+        ...
 
     def format_answer(
         self,
@@ -200,7 +228,9 @@ class LLMClient(Protocol):
         language: str = "ru",
         context: str = "",
         profile_text: str = "",
-    ) -> str: ...
+    ) -> str:
+        """Форматирует готовый ответ на языке пользователя."""
+        ...
 
     def answer_from_chunks(
         self,
@@ -210,7 +240,9 @@ class LLMClient(Protocol):
         context: str = "",
         profile_text: str = "",
         focus: str = "",
-    ) -> "RetrievalAnswer": ...
+    ) -> "RetrievalAnswer":
+        """Отвечает по найденным фрагментам с цитатами."""
+        ...
 
     def critique_answer(
         self,
@@ -219,7 +251,9 @@ class LLMClient(Protocol):
         answer: "RetrievalAnswer",
         chunks: list[dict[str, Any]],
         context: str = "",
-    ) -> "Critique": ...
+    ) -> "Critique":
+        """Проверяет обоснованность ответа и цитаты."""
+        ...
 
     def rewrite_answer(
         self,
@@ -230,7 +264,9 @@ class LLMClient(Protocol):
         chunks: list[dict[str, Any]],
         context: str = "",
         profile_text: str = "",
-    ) -> "RetrievalAnswer": ...
+    ) -> "RetrievalAnswer":
+        """Переписывает ответ по замечаниям критика."""
+        ...
 
     def draft_report(
         self,
@@ -241,7 +277,9 @@ class LLMClient(Protocol):
         context: str = "",
         report_format: str = "подробный",
         profile_text: str = "",
-    ) -> "ReportDraft": ...
+    ) -> "ReportDraft":
+        """Пишет черновик раздела акта по фактам."""
+        ...
 
     def review_report(
         self,
@@ -249,7 +287,9 @@ class LLMClient(Protocol):
         draft: "ReportDraft",
         facts_text: str,
         allowed_ids: list[str],
-    ) -> "ReportReview": ...
+    ) -> "ReportReview":
+        """Проверяет черновик акта как Inspector."""
+        ...
 
     def revise_report(
         self,
@@ -261,7 +301,9 @@ class LLMClient(Protocol):
         context: str = "",
         report_format: str = "подробный",
         profile_text: str = "",
-    ) -> "ReportDraft": ...
+    ) -> "ReportDraft":
+        """Исправляет черновик по замечаниям Inspector."""
+        ...
 
     def plan_investigation(
         self,
@@ -270,7 +312,9 @@ class LLMClient(Protocol):
         schema_text: str,
         context: str = "",
         profile_text: str = "",
-    ) -> "InvestigationPlan": ...
+    ) -> "InvestigationPlan":
+        """Планирует фокусы подвопросов расследования."""
+        ...
 
     def refine_investigation(
         self,
@@ -280,7 +324,9 @@ class LLMClient(Protocol):
         missing: list[str],
         context: str = "",
         profile_text: str = "",
-    ) -> "InvestigationPlan": ...
+    ) -> "InvestigationPlan":
+        """Уточняет план расследования по недостающим evidence."""
+        ...
 
     def synthesize_investigation(
         self,
@@ -292,7 +338,9 @@ class LLMClient(Protocol):
         rounds: int,
         context: str = "",
         profile_text: str = "",
-    ) -> "InvestigationAnswer": ...
+    ) -> "InvestigationAnswer":
+        """Синтезирует итог, отделяя факт от гипотезы."""
+        ...
 
 
 class OpenAILLM:
@@ -368,6 +416,7 @@ class OpenAILLM:
         max_tokens: int = 4096,
         temperature: float = 0,
     ) -> Any:
+        """Вызывает LLM со строгой JSON-схемой."""
         messages = [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
@@ -411,6 +460,7 @@ class OpenAILLM:
 
     @staticmethod
     def _context_block(context: str) -> str:
+        """Формирует блок контекста диалога для промпта."""
         text = (context or "").strip()
         if not text:
             return ""
@@ -815,6 +865,7 @@ class OpenAILLM:
 
     @staticmethod
     def _chunks_text(chunks: list[dict[str, Any]]) -> str:
+        """Формирует текст чанков для промпта."""
         lines = []
         for index, chunk in enumerate(chunks, start=1):
             lines.append(
@@ -895,6 +946,7 @@ class OpenAILLM:
         )
 
     def _plain(self, *, system: str, user: str, max_tokens: int = 2000) -> str:
+        """Вызывает LLM без JSON-схемы."""
         response = self._request(
             schema_name="plain",
             model=self.model,

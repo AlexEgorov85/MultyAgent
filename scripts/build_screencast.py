@@ -200,6 +200,7 @@ def build_segment(
 
 
 def main() -> int:
+    """Собирает скринкаст из сегментов и озвучки."""
     parser = argparse.ArgumentParser(description="Сборка скринкаста")
     parser.add_argument("--dir", default=str(DEFAULT_DIR), help="каталог проекта")
     parser.add_argument("--out", default="", help="итоговый MP4")

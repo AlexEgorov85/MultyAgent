@@ -24,6 +24,7 @@ from src.llm import LLMError, OpenAILLM  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Запуск Analytics-агента")
     parser.add_argument("--question", required=True, help="вопрос аудитора")
     parser.add_argument("--auditor-id", default="AUD-001")

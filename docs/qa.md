@@ -10,8 +10,8 @@
 | Бенчмарк | `.venv\Scripts\python.exe scripts\benchmark.py --dry-run` | 51 кейс / 67 реплик |
 | Спецификации | `openspec validate --specs --strict` | 13 passed, 0 failed |
 | UI | `npm --prefix ui run lint` и `npm --prefix ui run build` | exit code 0 |
-| Чистый клон | `python scripts/verify_clean_clone.py --no-env --with-ui` | `RESULT: OK` |
-| Чистый клон с семантикой | `python scripts/verify_clean_clone.py --index openai` | `RESULT: OK` (нужен ключ) |
+| Чистый клон | `.venv\Scripts\python.exe scripts\verify_clean_clone.py --no-env --with-ui` | `RESULT: OK` |
+| Чистый клон с семантикой | `.venv\Scripts\python.exe scripts\verify_clean_clone.py --index openai` | `RESULT: OK` (нужен ключ) |
 | Секреты | `git status`, `git ls-files` | нет `.env`, ключей, БД, видео |
 | Скринкаст | ссылка из README в инкогнито | доступна без запроса |
 
@@ -23,18 +23,22 @@
 
 ## Проверка чистого клона
 
+Скрипт клонирует удалённую ревизию, а не рабочую копию. Перед запуском
+убедитесь, что `main` отправлен в `origin` (или укажите `--repo` на нужный
+репозиторий), иначе проверка пройдёт по устаревшему коммиту.
+
 ```powershell
 # базовая проверка: клон, зависимости, БД, seed, индекс, QA, тесты, API
-python scripts/verify_clean_clone.py
+.venv\Scripts\python.exe scripts\verify_clean_clone.py
 
 # проверить конкретную ветку/SHA и репозиторий, без секретов в клоне
-python scripts/verify_clean_clone.py --repo origin --ref main --no-env
+.venv\Scripts\python.exe scripts\verify_clean_clone.py --repo origin --ref main --no-env
 
 # плюс production-сборка UI
-python scripts/verify_clean_clone.py --with-ui
+.venv\Scripts\python.exe scripts\verify_clean_clone.py --with-ui
 
 # плюс живой LLM-запрос (расходует лимит провайдера)
-python scripts/verify_clean_clone.py --with-live --index openai
+.venv\Scripts\python.exe scripts\verify_clean_clone.py --with-live --index openai
 ```
 
 Скрипт клонирует репозиторий (`--repo`, по умолчанию `origin`) и указанную

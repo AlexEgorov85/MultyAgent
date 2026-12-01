@@ -18,6 +18,7 @@ _LATEST_YEAR_VALUES = frozenset(
 
 
 def _last_years(text: str) -> int | None:
+    """Извлекает последний год из текста."""
     value = str(text or "").strip().lower()
     if not value.startswith("last_"):
         return None
@@ -30,6 +31,7 @@ def _last_years(text: str) -> int | None:
 
 
 def _canonical_value(spec: MetricSpec, field_name: str, value: Any) -> Any:
+    """Приводит значение к каноническому виду."""
     if field_name == "year":
         text = str(value).strip().lower()
         if text in _LATEST_YEAR_VALUES:
@@ -65,6 +67,7 @@ def _canonical_value(spec: MetricSpec, field_name: str, value: Any) -> Any:
 
 
 def _literal(value: Any) -> str:
+    """Экранирует значение для SQL-литерала."""
     if isinstance(value, bool):
         return "TRUE" if value else "FALSE"
     if isinstance(value, (int, float)):
@@ -74,6 +77,7 @@ def _literal(value: Any) -> str:
 
 
 def _condition(spec: MetricSpec, query_filter: QueryFilter) -> str:
+    """Собирает SQL-условие по фильтру."""
     field_name = query_filter.field.strip()
     expression = spec.dimensions.get(field_name)
     if expression is None:

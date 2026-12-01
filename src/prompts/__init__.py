@@ -40,6 +40,7 @@ class Prompt:
 
 
 def _parse_front_matter(raw: str, path: Path) -> tuple[dict[str, str], str]:
+    """Разбирает front matter промпта."""
     lines = raw.splitlines()
     if not lines or lines[0].strip() != "---":
         raise PromptFormatError(
@@ -71,6 +72,7 @@ def _parse_front_matter(raw: str, path: Path) -> tuple[dict[str, str], str]:
 
 @lru_cache(maxsize=None)
 def _load(name: str) -> Prompt:
+    """Загружает промпт из файла."""
     path = PROMPTS_DIR / f"{name}.md"
     if not path.is_file():
         raise FileNotFoundError(f"Prompt not found: {path}")
@@ -141,6 +143,7 @@ def prompt_versions() -> dict[str, int]:
 
 @lru_cache(maxsize=None)
 def _format_rule(kind: str) -> str:
+    """Форматирует правило для промпта."""
     path = PROMPTS_DIR / "format" / f"{kind}.md"
     if not path.is_file():
         return ""

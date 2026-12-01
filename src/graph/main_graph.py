@@ -76,6 +76,7 @@ def _acl_content(acl: Any) -> dict[str, Any]:
 
 
 def _response_text(content: dict[str, Any]) -> str:
+    """Извлекает текст ответа из ACL-content."""
     return str(
         content.get("answer")
         or content.get("draft")
@@ -86,12 +87,14 @@ def _response_text(content: dict[str, Any]) -> str:
 
 
 def _pick(state: MainState, ru: str, en: str) -> str:
+    """Выбирает русский или английский вариант."""
     return en if state.get("language") == "en" else ru
 
 
 def _same_question(left: str, right: str) -> bool:
     """Сравнивает вопросы без регистра, ё и пунктуации по краям."""
     def norm(text: str) -> str:
+        """Нормализует текст для сравнения."""
         return (
             " ".join(str(text or "").lower().replace("ё", "е").split())
             .strip(" ?!.,;:")
@@ -490,6 +493,7 @@ def build_main_graph(
         }
 
     def _call_branch(state: MainState, receiver: str, graph) -> dict[str, Any]:
+        """Вызывает подагент по ACL."""
         profile = state.get("profile", {})
         content: dict[str, Any] = {
             "question": state.get("resolved_query")

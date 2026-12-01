@@ -21,6 +21,7 @@ ITEM_FIELDS = (
 
 
 def _split_long(text: str, max_chars: int) -> list[str]:
+    """Делит длинный текст на части."""
     parts: list[str] = []
     current = ""
     for sentence in sentences(text):
@@ -153,6 +154,7 @@ def collect_chunks(server, knowledge_dir: Path | str) -> list[dict[str, Any]]:
 
 
 def _vector_literal(values: list[float]) -> str:
+    """Форматирует вектор для pgvector."""
     return "[" + ",".join(f"{value:.8f}" for value in values) + "]"
 
 

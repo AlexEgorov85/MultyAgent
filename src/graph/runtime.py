@@ -39,6 +39,7 @@ _started = False
 
 
 def _start_db_server():
+    """Запускает PostgreSQL, переживая жёсткое завершение."""
     try:
         return db_runtime.start_server(cleanup_mode=None)
     except Exception:
@@ -79,6 +80,7 @@ def prepare_database(server) -> None:
 
 
 def _build_worker() -> None:
+    """Собирает графы в фоновом потоке."""
     try:
         logger.info("Сборка графа: запуск PostgreSQL")
         server = _start_db_server()
@@ -119,6 +121,7 @@ def _start_build() -> None:
 
 
 def _wait_result(key: str):
+    """Ждёт завершения сборки и возвращает граф."""
     _ready.wait()
     if "exc" in _error:
         raise _error["exc"]

@@ -28,6 +28,7 @@ class DialogueSlots(BaseModel):
 
 
 def _normalise(text: str) -> str:
+    """Нормализует текст для сравнения."""
     return " ".join((text or "").lower().replace("ё", "е").split())
 
 

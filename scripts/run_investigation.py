@@ -18,6 +18,7 @@ from src.rag.embeddings import HashEmbeddings, OpenAIEmbeddings  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Запуск расследования")
     parser.add_argument("--question", required=True)
     parser.add_argument("--auditor-id", default="AUD-001")

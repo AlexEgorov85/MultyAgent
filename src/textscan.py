@@ -22,10 +22,12 @@ _ASCII_LETTERS = frozenset(
 
 
 def _is_ascii_alnum(char: str) -> bool:
+    """Проверяет ASCII-букву или цифру."""
     return char in _ASCII_DIGITS or char in _ASCII_LETTERS
 
 
 def _is_ascii_id_char(char: str) -> bool:
+    """Проверяет допустимый символ технического ID."""
     return _is_ascii_alnum(char) or char in "-_"
 
 

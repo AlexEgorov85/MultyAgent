@@ -91,6 +91,7 @@ CASES: list[dict] = [
 
 
 def _evaluate(case: dict, result: dict) -> list[str]:
+    """Вспомогательная функция `_evaluate`."""
     problems: list[str] = []
     answer = str(result.get("final_answer") or "")
     content = (result.get("acl_response") or {}).get("content") or {}
@@ -138,6 +139,7 @@ def _evaluate(case: dict, result: dict) -> list[str]:
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Отложенные сложные вопросы")
     parser.add_argument("--only", nargs="*", default=[], help="ID вопросов")
     args = parser.parse_args()

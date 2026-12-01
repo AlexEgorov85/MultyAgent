@@ -22,6 +22,7 @@ from src.improvement import (  # noqa: E402
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Triage провалов бенчмарка")
     parser.add_argument(
         "--report",

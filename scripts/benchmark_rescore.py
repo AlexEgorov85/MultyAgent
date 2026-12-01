@@ -19,6 +19,7 @@ from src.benchmark import load_cases, rescore_report, write_reports  # noqa: E40
 
 
 def main() -> int:
+    """Запускает CLI-сценарий."""
     parser = argparse.ArgumentParser(description="Пересчёт benchmark.json")
     parser.add_argument(
         "--report",

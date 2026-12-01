@@ -43,6 +43,7 @@ PROMPT_PATTERNS = (
 
 
 def _matches(patterns: tuple[str, ...], text: str) -> str | None:
+    """Ищет совпадение с шаблоном."""
     for pattern in patterns:
         if re.search(pattern, text, flags=re.IGNORECASE):
             return pattern
