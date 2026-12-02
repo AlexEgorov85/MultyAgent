@@ -15,11 +15,11 @@ SQL, ищет похожие находки в актах и методичка�
 
 ## Скринкаст
 
-> **Ссылка на видео:** `ВСТАВИТЬ ССЫЛКУ ПЕРЕД СДАЧЕЙ` — Яндекс Диск,
-> Google Диск или Облако Mail.ru, доступ по ссылке. Проверить в инкогнито.
+> **Ссылка на видео:** [disk.yandex.ru/i/vCt7kYRWoeGhcg](https://disk.yandex.ru/i/vCt7kYRWoeGhcg)
+> — Яндекс Диск, доступ по ссылке, скачивание разрешено.
 
 Сценарий на 10 минут, тайминг и шпаргалка ожидаемых ответов —
-[docs/screencast_script.md](docs/screencast_script.md).
+[docs/screencast_narration.md](docs/screencast_narration.md).
 
 ## Возможности
 
@@ -333,4 +333,4 @@ tests/            pytest
 | [benchmark.md](docs/benchmark.md) | бенчмарк: уровни, процессные метрики, результаты |
 | [improvement_loop.md](docs/improvement_loop.md) | цикл доработки по бенчмарку |
 | [qa.md](docs/qa.md) | чистый клон, OpenSpec, чек-лист сдачи |
-| [screencast_script.md](docs/screencast_script.md) | сценарий демонстрации |
+| [screencast_narration.md](docs/screencast_narration.md) | текст озвучки |

@@ -109,7 +109,7 @@ router/context/tools/SQL/evidence/citations/numeric/efficiency и пишет
 
 ## Скринкаст
 
-Сценарий на 10 минут: [screencast_script.md](screencast_script.md)
+Сценарий на 10 минут: [screencast_narration.md](screencast_narration.md)
 (аналитика, шаблон, drill-down, multi-tool, retrieval, отчёт,
 investigation, память, guardrail, метрики, тесты). Перед сдачей видео
 записывается по этому сценарию и проверяется в режиме инкогнито; ссылка
